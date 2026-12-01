@@ -1,0 +1,1 @@
+var e=0xa00000;function t(e){return e>=1048576?(e/1024/1024).toFixed(1)+` MB`:Math.max(1,Math.ceil(e/1024))+` KB`}export{t as n,e as t};

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>凭证附件 · 旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <script type="module" crossorigin src="./assets/attachments-CsAYYEY1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-DV8o4H3b.js">
+    <link rel="modulepreload" crossorigin href="./assets/pdf.worker.min-DZWajl0-.js">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-DBGemi-x.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-C82rPIE5.css">
+    <link rel="stylesheet" crossorigin href="./assets/attachments-C3nAsgKB.css">
+  </head>
+  <body>
+    <div class="app finance-app attachments-app">
+      <header class="archive-bar">
+        <a href="./" class="archive-brand"
+          ><span class="archive-mark" data-ui-icon="compass"></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
+        >
+        <div class="viewer-actions">
+          <a href="./trips-admin.html" id="adminLink" class="manage-link" hidden
+            >管理中心</a
+          >
+          <div id="viewerIdentity" class="viewer-identity">
+            <span
+              id="viewerAvatar"
+              class="viewer-avatar"
+              aria-hidden="true"
+            ></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge" hidden>管理员</span>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button">
+            退出
+          </button>
+        </div>
+      </header>
+      <div class="finance-breadcrumb">
+        <a id="backToTrip" href="./">← 返回旅行手册</a
+        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
+          ☾
+        </button>
+      </div>
+      <header class="finance-heading">
+        <div>
+          <div class="eyebrow">KEEP EVERY DETAIL</div>
+          <h1>凭证附件<span>.</span></h1>
+          <p id="attachmentSubtitle">把订单、票券和付款凭证收在一起。</p>
+        </div>
+        <label class="finance-trip-select"
+          >当前旅行<select
+            id="attachmentTrip"
+            aria-label="切换附件的旅行"
+          ></select
+        ></label>
+      </header>
+      <div id="archiveStatus" class="archive-status" role="status">
+        正在打开附件…
+      </div>
+      <main id="attachmentMain" hidden>
+        <div class="attachment-toolbar">
+          <label
+            >关联记录<select
+              id="attachmentFilter"
+              aria-label="筛选附件关联记录"
+            ></select
+          ></label>
+          <div class="attachment-toolbar-actions">
+            <a id="attachmentLedger" href="./expenses.html">费用账本 ↗</a
+            ><button id="refreshAttachments" type="button">刷新</button
+            ><button id="showAttachmentUpload" class="primary" type="button">
+              ＋ 上传附件
+            </button>
+          </div>
+        </div>
+        <p id="attachmentPermission" class="finance-footnote"></p>
+        <section
+          id="attachmentUploader"
+          class="finance-panel attachment-uploader"
+          hidden
+          aria-labelledby="attachmentUploadTitle"
+        >
+          <h2 id="attachmentUploadTitle">上传凭证</h2>
+          <p>
+            支持 JPG、PNG、WebP 和 PDF，单个不超过 10 MB，每条记录最多 20
+            个附件。
+          </p>
+          <form id="attachmentUploadForm">
+            <fieldset id="attachmentUploadFields">
+              <label
+                >关联到<select
+                  id="attachmentTarget"
+                  aria-label="上传附件关联记录"
+                  required
+                ></select></label
+              ><label class="attachment-file-picker"
+                >选择文件<input
+                  id="attachmentFiles"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf"
+                  multiple
+                  required
+              /></label>
+              <div class="attachment-upload-actions">
+                <button
+                  id="startAttachmentUpload"
+                  type="submit"
+                  class="primary"
+                >
+                  开始上传</button
+                ><button id="cancelAttachmentUpload" type="button">收起</button>
+              </div>
+            </fieldset>
+          </form>
+          <div
+            id="attachmentQueue"
+            class="attachment-queue"
+            aria-live="polite"
+          ></div>
+        </section>
+        <p id="attachmentCount" class="finance-footnote"></p>
+        <section
+          id="attachmentList"
+          class="attachment-list"
+          aria-label="旅行附件"
+        ></section>
+      </main>
+    </div>
+    <dialog
+      id="attachmentPreview"
+      class="finance-dialog attachment-preview"
+      aria-labelledby="attachmentPreviewTitle"
+    >
+      <div class="finance-dialog-heading">
+        <h2 id="attachmentPreviewTitle">预览附件</h2>
+        <button
+          id="closeAttachmentPreview"
+          aria-label="关闭附件预览"
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+      <p id="attachmentPreviewStatus" role="status"></p>
+      <div id="attachmentPDFPager" class="attachment-pdf-pager" hidden>
+        <button id="attachmentPDFPrevious" type="button">上一页</button
+        ><span id="attachmentPDFPage" aria-live="polite"></span
+        ><button id="attachmentPDFNext" type="button">下一页</button>
+      </div>
+      <div id="attachmentPreviewBody"></div>
+      <a id="attachmentPreviewDownload">下载原文件 ↗</a>
+    </dialog>
+    <dialog
+      id="attachmentRenameDialog"
+      class="finance-dialog"
+      aria-labelledby="attachmentRenameTitle"
+    >
+      <h2 id="attachmentRenameTitle">修改附件名称</h2>
+      <form id="attachmentRenameForm">
+        <label class="attachment-rename-field"
+          >显示名称<input id="attachmentRenameName" maxlength="180" required
+        /></label>
+        <p id="attachmentRenameError" class="finance-error" role="alert"></p>
+        <div class="finance-dialog-actions">
+          <button id="cancelAttachmentRename" type="button">取消</button
+          ><button id="saveAttachmentRename" type="submit" class="primary">
+            保存名称
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

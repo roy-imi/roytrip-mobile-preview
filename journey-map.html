@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>行程地图</title>
+    <script type="module" crossorigin src="./assets/journey-map-Cdb9qog8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/finance-DQxZUCJ9.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-BGVpV8pJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/journey-map-C79XZYyC.css">
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="lab-top">
+        <a id="back" href="./">← 旅行手册</a><span>按日期探索旅程</span>
+      </header>
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">THE JOURNEY, ON A MAP</p>
+          <h1 id="title">正在读取你的行程</h1>
+          <p id="dates"></p>
+        </div>
+        <label>切换旅行<select id="trip" aria-label="切换旅行"></select></label>
+      </div>
+      <p id="fatal" role="alert"></p>
+      <div class="journey-layout">
+        <section class="map-card">
+          <div class="map-toolbar">
+            <div><b>行程总览</b><span id="scope">全部行程</span></div>
+            <div class="tools">
+              <button id="hideFlights" type="button" aria-pressed="false">不显示航班线路</button>
+              <button id="others" aria-pressed="true">显示其他日期</button
+              ><button id="fit">⌖ 适合视野</button>
+            </div>
+          </div>
+          <div class="map-stage">
+            <div id="map" aria-label="可拖动和缩放的行程地图"></div>
+            <div class="map-note" id="mapNote">正在加载地图…</div>
+          </div>
+          <nav class="day-tabs" id="days" aria-label="按日期查看行程"></nav>
+        </section>
+        <section class="day-content">
+          <div class="day-intro">
+            <p class="eyebrow" id="dayLabel">YOUR ITINERARY</p>
+            <h2 id="dayTitle">整趟旅行，一览即知</h2>
+            <p id="summary"></p>
+            <div id="branches"></div>
+
+          </div>
+          <div id="stops" class="stop-list"></div>
+        </section>
+      </div>
+      <details class="lab-details">
+        <summary>关于地图与路线</summary>
+        <p>
+          地点、顺序、日期、安排、时间均读取当前账号有权查看的旅行文档，没有单独维护景点列表。修改行程后刷新即可同步。原手册和数据库不受此页影响。
+        </p>
+        <p id="mapTechnology"></p>
+            </details>
+    </main>
+  </body>
+</html>

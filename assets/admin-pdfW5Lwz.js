@@ -1,0 +1,1 @@
+import{o as e,t}from"./transport-DCMid4h_.js";(async()=>{let n=await t(`/api/auth/session`);if(!n.ok)throw Error(`暂时无法打开访问管理。`);let{user:r}=await n.json();r.role===`admin`?location.replace(new URL(`/access`,e())):document.getElementById(`status`).textContent=`只有管理员可以打开访问管理。`})().catch(()=>{document.getElementById(`status`).textContent=`暂时无法打开访问管理，请稍后重试。`});

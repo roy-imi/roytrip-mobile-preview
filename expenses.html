@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>费用账本 · 旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <script type="module" crossorigin src="./assets/expenses-Cg-_5J-7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-DV8o4H3b.js">
+    <link rel="modulepreload" crossorigin href="./assets/finance-DQxZUCJ9.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-C82rPIE5.css">
+    <link rel="stylesheet" crossorigin href="./assets/attachments-C3nAsgKB.css">
+  </head>
+  <body>
+    <div class="app finance-app">
+      <header class="archive-bar">
+        <a href="./" class="archive-brand"
+          ><span class="archive-mark" data-ui-icon="compass"></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
+        >
+        <div class="viewer-actions">
+          <a href="./trips-admin.html" id="adminLink" class="manage-link" hidden
+            >管理中心</a
+          >
+          <div id="viewerIdentity" class="viewer-identity">
+            <span
+              id="viewerAvatar"
+              class="viewer-avatar"
+              aria-hidden="true"
+            ></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge" hidden>管理员</span>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button">
+            退出
+          </button>
+        </div>
+      </header>
+      <div class="finance-breadcrumb">
+        <a id="backToTrip" href="./">← 返回旅行手册</a
+        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
+          ☾
+        </button>
+      </div>
+      <header class="finance-heading">
+        <div>
+          <div class="eyebrow">EVERY LITTLE MOMENT COUNTS</div>
+          <h1>旅行费用<span>.</span></h1>
+          <p id="financeSubtitle">让每一笔花费，都清清楚楚。</p>
+        </div>
+        <label class="finance-trip-select"
+          >当前旅行<select
+            id="financeTrip"
+            aria-label="切换费用账本的旅行"
+          ></select
+        ></label>
+      </header>
+      <div id="archiveStatus" class="archive-status" role="status">
+        正在打开账本…
+      </div>
+      <main id="financeMain" hidden>
+        <div id="financeNotice" class="finance-notice" hidden></div>
+        <section
+          id="financeTotals"
+          class="finance-totals"
+          aria-label="人民币总消费与个人承担"
+        ></section>
+        <div class="finance-toolbar">
+          <nav class="finance-tabs" aria-label="账本视图">
+            <button type="button" data-view="list" aria-current="page">
+              费用明细</button
+            ><button type="button" data-view="stats">统计图表</button
+            ><button type="button" data-view="settlement">最终分账</button>
+          </nav>
+          <div class="finance-actions">
+            <button id="refreshFinance" type="button">刷新账本</button
+            ><a
+              id="expenseAttachments"
+              class="attachment-record-link"
+              href="./attachments.html"
+              >凭证附件</a
+            ><button id="exportFinance" type="button">导出账本</button
+            ><button id="newExpense" type="button" class="primary" hidden>
+              ＋ 记一笔
+            </button>
+          </div>
+        </div>
+        <section
+          id="financeFilters"
+          class="finance-filter-panel"
+          aria-labelledby="financeFilterTitle"
+        >
+          <div class="finance-filter-heading">
+            <div class="finance-filter-title">
+              <span data-ui-icon="filter"></span>
+              <h2 id="financeFilterTitle">筛选费用</h2>
+              <span
+                id="financeFilterCount"
+                class="finance-filter-count"
+                hidden
+              ></span>
+            </div>
+            <button
+              id="clearFinanceFilters"
+              class="finance-filter-reset"
+              type="button"
+              disabled
+            >
+              <span data-ui-icon="reset"></span>重置筛选
+            </button>
+          </div>
+          <div class="finance-filter-controls">
+            <details id="financeDateFilter" class="finance-date-filter">
+              <summary aria-label="筛选日期">
+                <span data-ui-icon="calendar"></span
+                ><span id="filterDateLabel">全部日期</span
+                ><span class="filter-chevron" data-ui-icon="chevron"></span>
+              </summary>
+              <div class="finance-date-popover">
+                <div class="finance-date-fields">
+                  <label>开始日期<input id="filterStart" type="date" /></label
+                  ><label>结束日期<input id="filterEnd" type="date" /></label>
+                </div>
+                <div class="finance-date-footer">
+                  <span>选择后立即筛选</span
+                  ><button id="closeFinanceDates" type="button">完成</button>
+                </div>
+              </div>
+            </details>
+            <label id="filterCategoryControl" class="finance-filter-select"
+              ><span data-ui-icon="tag"></span
+              ><select id="filterCategory" aria-label="费用分类">
+                <option value="">全部分类</option></select
+              ><span class="filter-chevron" data-ui-icon="chevron"></span
+            ></label>
+            <label id="filterMemberControl" class="finance-filter-select"
+              ><span data-ui-icon="users"></span
+              ><select id="filterMember" aria-label="相关成员">
+                <option value="">全部成员</option></select
+              ><span class="filter-chevron" data-ui-icon="chevron"></span
+            ></label>
+            <label id="filterSearchControl" class="finance-filter-search"
+              ><span data-ui-icon="search"></span
+              ><input
+                id="filterSearch"
+                type="search"
+                aria-label="搜索费用"
+                placeholder="搜索款项、来源或备注"
+            /></label>
+          </div>
+          <div
+            id="activeFinanceFilters"
+            class="finance-active-filters"
+            aria-label="已选筛选条件"
+            hidden
+          >
+            <span>已选条件</span>
+            <div id="financeFilterChips" class="finance-filter-chips"></div>
+          </div>
+        </section>
+        <div class="finance-view-toolbar">
+          <p id="financeScope"></p>
+          <label id="chartCurrencyLabel"
+            >统计币种<select id="chartCurrency" aria-label="统计币种"></select
+          ></label>
+        </div>
+        <section id="financeView" aria-live="polite"></section>
+        <section class="finance-converter" aria-labelledby="conversionTitle">
+          <div>
+            <h2 id="conversionTitle">选择币种查看分账</h2>
+            <p>
+              顶部已统一按人民币汇总；这里可选择本旅行启用的币种，查看对应的汇总与分账预览。原币账本保持不变。
+            </p>
+          </div>
+          <div class="convert-controls">
+            <label
+              >换算为<select
+                id="conversionCurrency"
+                aria-label="换算目标币种"
+              ></select></label
+            ><button id="convertFinance" type="button">换算</button>
+          </div>
+          <div id="conversionStatus" role="status"></div>
+          <div id="conversionResult" hidden></div>
+        </section>
+        <p class="finance-footnote">
+          个人消费只由所选成员承担；成员间还款不计入消费。金额按最小货币单位分配，尾差会明确列出。<a
+            id="categoryManagement"
+            href="./categories.html"
+            hidden
+            >维护费用分类档案 ↗</a
+          >
+        </p>
+      </main>
+    </div>
+    <div
+      id="expenseChartTooltip"
+      class="finance-chart-tooltip"
+      role="tooltip"
+      hidden
+    ></div>
+    <dialog
+      id="expenseDialog"
+      class="finance-dialog"
+      aria-labelledby="expenseDialogTitle"
+    >
+      <div class="finance-dialog-heading">
+        <div>
+          <div class="eyebrow">TRAVEL LEDGER</div>
+          <h2 id="expenseDialogTitle">记一笔费用</h2>
+        </div>
+        <button id="closeExpense" type="button" aria-label="关闭款项编辑">
+          ×
+        </button>
+      </div>
+      <form id="expenseForm" novalidate>
+        <fieldset id="expenseFields">
+          <div class="finance-form-grid">
+            <label class="full"
+              >款项名称<input
+                id="expenseTitle"
+                maxlength="120"
+                required
+                placeholder="如 旭川晚餐" /></label
+            ><label id="expenseSourceLabel" class="full"
+              >来源／预订渠道（可选）<input
+                id="expenseSource"
+                maxlength="120"
+                placeholder="如 携程、ANA 官网、Booking.com、酒店官网" /></label
+            ><label>日期<input id="expenseDate" type="date" required /></label
+            ><label id="expenseCategoryLabel"
+              >费用分类<select id="expenseCategory"></select></label
+            ><label
+              >金额<input
+                id="expenseAmount"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0.00"
+                required /></label
+            ><label>币种<select id="expenseCurrency"></select></label
+            ><label id="expensePayerLabel"
+              >付款人<select id="expensePayer"></select></label
+            ><label id="expenseSplitLabel"
+              >分摊范围<select id="expenseSplitMode">
+                <option value="all">全员均摊</option>
+                <option value="selected">指定成员均摊</option>
+                <option value="personal">个人消费</option>
+              </select></label
+            >
+            <div id="expenseMembers" class="full"></div>
+            <div
+              id="expenseSplitPreview"
+              class="full split-preview"
+              aria-live="polite"
+            ></div>
+            <label class="full"
+              >备注（可选）<textarea
+                id="expenseNotes"
+                maxlength="2000"
+                rows="3"
+              ></textarea>
+            </label>
+          </div>
+        </fieldset>
+        <div id="expenseError" class="finance-error" role="alert"></div>
+        <div class="finance-dialog-actions">
+          <button id="deleteExpense" class="danger" type="button" hidden>
+            删除记录</button
+          ><button id="cancelExpense" type="button">取消</button
+          ><button id="saveExpense" class="primary" type="submit">
+            保存款项
+          </button>
+        </div>
+        <p class="finance-footnote">
+          保存后，这趟旅行已有授权的同行人可查看。不会重新发布行程。
+        </p>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>费用分类档案 · 旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <script type="module" crossorigin src="./assets/categories-DbbBQQVY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-DV8o4H3b.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-C82rPIE5.css">
+  </head>
+  <body>
+    <div class="app admin-app finance-app categories-app">
+      <header class="archive-bar">
+        <a href="./" class="archive-brand"
+          ><span class="archive-mark" data-ui-icon="compass"></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
+        >
+        <div class="viewer-actions">
+          <div id="viewerIdentity" class="viewer-identity">
+            <span
+              id="viewerAvatar"
+              class="viewer-avatar"
+              aria-hidden="true"
+            ></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge">管理员</span>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button">
+            退出
+          </button>
+        </div>
+      </header>
+      <div class="admin-breadcrumb">
+        <a href="./trips-admin.html">← 返回旅行管理</a
+        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
+          ☾
+        </button>
+      </div>
+      <nav class="admin-tabs" aria-label="管理页面">
+        <a href="./trips-admin.html"
+          ><span data-ui-icon="collection"></span>旅行管理</a
+        ><a href="./admin.html"><span data-ui-icon="shield"></span>访问管理</a
+        ><a href="./categories.html" aria-current="page"
+          ><span data-ui-icon="booking"></span>费用分类</a
+        >
+      </nav>
+      <header class="admin-heading category-heading">
+        <div>
+          <div class="eyebrow">KEEP THINGS IN ORDER</div>
+          <h1>费用分类档案<span>.</span></h1>
+          <p>维护一次，在每一趟旅行里使用。</p>
+        </div>
+        <button id="newCategory" type="button" class="primary">
+          ＋ 新增分类
+        </button>
+      </header>
+      <div id="archiveStatus" class="archive-status" role="status">
+        正在加载分类…
+      </div>
+      <main>
+        <div id="categoryList" class="category-list"></div>
+        <p class="finance-footnote">
+          分类改名保持同一个标识，统计不会拆成两类。停用后不出现在新账单选项，历史记录继续保留；未被账单使用的分类可以删除。保存后记账页面重新读取即可，无需部署。
+        </p>
+      </main>
+    </div>
+    <dialog
+      id="categoryDialog"
+      class="finance-dialog"
+      aria-labelledby="categoryDialogTitle"
+    >
+      <div class="finance-dialog-heading">
+        <h2 id="categoryDialogTitle">新增分类</h2>
+        <button id="closeCategory" aria-label="关闭分类编辑" type="button">
+          ×
+        </button>
+      </div>
+      <form id="categoryForm">
+        <fieldset id="categoryFields">
+          <div class="finance-form-grid">
+            <label class="full"
+              >分类名称<input
+                id="categoryName"
+                maxlength="30"
+                required /></label
+            ><label
+              >图标（emoji 或文字）<input
+                id="categoryIcon"
+                maxlength="12"
+                required
+                value="📝" /></label
+            ><label
+              >显示顺序<input
+                id="categoryOrder"
+                type="number"
+                min="0"
+                max="9999"
+                step="1"
+                required /></label
+            ><label class="full category-check"
+              ><input
+                id="categoryActive"
+                type="checkbox"
+                checked
+              />启用分类</label
+            >
+          </div>
+        </fieldset>
+        <div id="categoryError" class="finance-error" role="alert"></div>
+        <div class="finance-dialog-actions">
+          <button id="deleteCategory" type="button" class="danger" hidden>
+            删除分类</button
+          ><button id="cancelCategory" type="button">取消</button
+          ><button id="saveCategory" type="submit" class="primary">
+            保存分类
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

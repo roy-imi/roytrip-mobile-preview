@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <link rel="apple-touch-icon" href="./resources/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-Cdo8vCid.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-DV8o4H3b.js">
+    <link rel="modulepreload" crossorigin href="./assets/finance-DQxZUCJ9.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-BGVpV8pJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-share-CPgN854W.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bgqy0tXD.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <div class="archive-bar">
+        <div class="archive-brand">
+          <span
+            class="archive-mark"
+            data-ui-icon="compass"
+            aria-hidden="true"
+          ></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div>
+        </div>
+        <div class="viewer-actions">
+          <a class="manage-link" href="./trips-admin.html" id="adminLink" hidden
+            >管理中心</a
+          >
+          <div class="viewer-identity" id="viewerIdentity">
+            <span
+              class="viewer-avatar"
+              id="viewerAvatar"
+              aria-hidden="true"
+            ></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge" hidden>管理员</span>
+          </div>
+          <button class="logout-button" id="logoutButton" type="button">
+            退出
+          </button>
+        </div>
+      </div>
+      <div class="archive-toolbar">
+        <div class="trip-switcher">
+          <label for="tripSelect">我的旅行</label>
+          <div class="trip-select-wrap">
+            <select id="tripSelect" aria-label="选择旅行"></select
+            ><span aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button
+            class="theme-pill map-pill"
+            id="mapButton"
+            aria-label="选择导航地图"
+          >
+            <span data-ui-icon="map"></span> 高德
+          </button>
+          <span class="offline-pill" id="offlinePill">在线</span
+          ><button class="theme-pill" id="themeToggle" aria-label="切换主题">
+            ☾
+          </button>
+        </div>
+      </div>
+      <p id="archiveStatus" class="archive-status" role="status">
+        正在打开旅行手册…
+      </p>
+      <section
+        id="emptyTrip"
+        class="empty-trip"
+        hidden
+        aria-labelledby="emptyTripTitle"
+      >
+        <header class="empty-trip-heading">
+          <div class="eyebrow">THE NEXT CHAPTER</div>
+          <h1 id="emptyTripTitle">旅行计划</h1>
+          <p>下一段旅程，留给新的风景。</p>
+          <span class="draft-badge"
+            ><span aria-hidden="true"></span
+            ><span id="emptyTripStatus">待规划</span></span
+          >
+        </header>
+        <div class="empty-trip-card">
+          <div class="empty-landscape" aria-hidden="true">
+            <svg viewBox="0 0 240 130" fill="none">
+              <circle
+                cx="172"
+                cy="32"
+                r="16"
+                fill="currentColor"
+                opacity=".16"
+              />
+              <path
+                d="M12 113L73 38L117 88L151 54L227 113H12Z"
+                fill="currentColor"
+                opacity=".12"
+              />
+              <path
+                d="M12 113L73 38L117 88M97 113L151 54L227 113M54 61L73 72L90 59M136 74L151 82L169 71"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M24 120H217"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="eyebrow">A JOURNEY IN THE MAKING</div>
+          <h2>行程还在酝酿中</h2>
+          <p>
+            <span id="draftDescription">等待旅行计划。</span
+            ><br />等旅行计划确定，再把日期、路线和预订收进这本手册。
+          </p>
+          <div class="empty-sections">
+            <span>🗺️ 总览</span><span>🧾 预订</span><span>📅 每日行程</span
+            ><span>🎒 行李</span><span>✅ 待办</span>
+          </div>
+        </div>
+        <p class="archive-footnote">每一段旅行，都好好收藏。</p>
+      </section>
+      <div id="docExportTools" class="doc-export-tools" hidden>
+        <a id="tripExpensesLink" class="trip-money-link" href="./expenses.html"
+          ><span data-ui-icon="booking"></span> 费用账本</a
+        ><a
+          id="tripAttachmentsLink"
+          class="trip-money-link"
+          href="./attachments.html"
+          ><span data-ui-icon="document"></span> 凭证附件</a
+        ><button id="shareTrip" type="button">
+          <span data-ui-icon="share"></span> 分享旅行</button
+        ><button
+          id="downloadCalendar"
+          type="button"
+          aria-label="下载行程日历 .ics"
+          title="下载日历文件"
+        >
+          <span data-ui-icon="calendar"></span> 行程日历</button
+        ><button id="printTrip" type="button" aria-label="打印 / PDF 预览 ↗">
+          <span data-ui-icon="print"></span> 打印 / PDF
+        </button>
+      </div>
+      <main id="tripContent" hidden></main>
+      <p id="pwaStatus" class="pwa-status">正在准备离线手册…</p>
+    </div>
+    <div class="toast" id="toast"></div>
+  </body>
+</html>

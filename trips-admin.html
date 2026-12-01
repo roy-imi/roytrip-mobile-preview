@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>旅行管理 · 旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <script type="module" crossorigin src="./assets/trips-admin-EzE9PEkX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/transport-DCMid4h_.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-CGv93iSx.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-DV8o4H3b.js">
+    <link rel="modulepreload" crossorigin href="./assets/finance-DQxZUCJ9.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-BGVpV8pJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-share-CPgN854W.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-planning-C2OTVAyo.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/trips-admin-DPhAPype.css">
+  </head>
+  <body>
+    <div class="app admin-app trip-manager">
+      <header class="archive-bar">
+        <a href="./" class="archive-brand admin-brand"
+          ><span
+            class="archive-mark"
+            data-ui-icon="compass"
+            aria-hidden="true"
+          ></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
+        >
+        <div class="viewer-actions">
+          <div class="viewer-identity" id="viewerIdentity">
+            <span class="viewer-avatar" id="viewerAvatar"></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge">管理员</span>
+          </div>
+          <button type="button" class="logout-button" id="logoutButton">
+            退出
+          </button>
+        </div>
+      </header>
+      <div class="admin-breadcrumb">
+        <a href="./">← 返回旅行手册</a
+        ><button class="theme-pill" id="themeToggle" aria-label="切换主题">
+          ☾
+        </button>
+      </div>
+      <nav class="admin-tabs" aria-label="管理页面">
+        <a href="./trips-admin.html" aria-current="page"
+          ><span data-ui-icon="collection"></span>旅行管理</a
+        ><a href="./admin.html"><span data-ui-icon="shield"></span>访问管理</a
+        ><a href="./categories.html"
+          ><span data-ui-icon="booking"></span>费用分类</a
+        >
+      </nav>
+      <header class="admin-heading collection-heading">
+        <div>
+          <div class="eyebrow">YOUR TRAVEL COLLECTION</div>
+          <h1>旅行管理<span aria-hidden="true">.</span></h1>
+          <p>把每一次出发，收进同一本手册。</p>
+        </div>
+        <svg
+          class="collection-illustration"
+          viewBox="0 0 240 100"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M13 77C39 77 25 29 62 29C99 29 83 82 127 82C171 82 146 19 192 19H225"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-dasharray="4 5"
+          />
+          <circle cx="13" cy="77" r="5" fill="currentColor" />
+          <circle cx="127" cy="82" r="4" fill="currentColor" />
+          <circle
+            cx="225"
+            cy="19"
+            r="9"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <circle cx="225" cy="19" r="3" fill="currentColor" />
+          <path
+            d="M56 22V8L71 12L56 17"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </header>
+      <div id="archiveStatus" class="archive-status" role="status">
+        正在加载旅行…
+      </div>
+      <main>
+        <section id="collection">
+          <section id="localDraftSection" class="local-draft-section" hidden>
+            <h2>本机草稿</h2>
+            <p>
+              自动保存在这台设备，发布前同行人看不到；本机草稿不会跨设备同步。
+            </p>
+            <div id="localDraftList"></div>
+          </section>
+          <div class="collection-tools">
+            <div class="collection-search">
+              <label class="search-control"
+                ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m16 16 4 4" /></svg
+                ><input
+                  id="tripSearch"
+                  type="search"
+                  placeholder="搜索旅行名称或简介"
+                  aria-label="搜索旅行" /></label
+              ><select id="tripFilter" aria-label="旅行状态">
+                <option value="all">全部状态</option>
+                <option value="draft">私有草稿</option>
+                <option value="planned">已计划</option>
+                <option value="archived">已归档</option>
+              </select>
+            </div>
+            <button id="newTrip" class="primary">
+              <span aria-hidden="true">＋</span> 新建旅行
+            </button>
+          </div>
+          <div class="collection-view-tools">
+            <div id="tripOverview" class="trip-overview"></div>
+            <div>
+              <select id="tripPhaseFilter" aria-label="按出行时间筛选">
+                <option value="all">所有出行时间</option>
+                <option value="undated">日期待定</option>
+                <option value="upcoming">待出发</option>
+                <option value="active">旅途中</option>
+                <option value="past">已结束</option></select
+              ><select id="tripSort" aria-label="旅行排序">
+                <option value="manual">手动顺序</option>
+                <option value="date">出发日期</option>
+                <option value="updated">最近更新</option>
+                <option value="name">旅行名称</option>
+              </select>
+            </div>
+          </div>
+          <div class="collection-list-heading">
+            <div>
+              <h2>我的旅行</h2>
+              <span
+                id="collectionCount"
+                class="collection-count"
+                aria-live="polite"
+                >—</span
+              >
+            </div>
+            <div class="collection-actions">
+              <button id="importTrip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" /></svg
+                >导入旅行</button
+              ><button id="downloadTemplate">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14 3H6v18h12V7l-4-4Z" />
+                  <path d="M14 3v5h4M9 12h6m-6 4h6" /></svg
+                >空白模板
+              </button>
+            </div>
+          </div>
+          <div id="tripList" class="trip-collection"></div>
+          <p class="collection-help">
+            <span aria-hidden="true">↕</span>
+            <span id="orderHint"
+              >用卡片右下角调整顺序，同步到顶部旅行列表。</span
+            >
+          </p>
+        </section>
+        <section
+          id="tripEditor"
+          class="trip-editor"
+          hidden
+          aria-labelledby="editorTitle"
+        >
+          <div class="trip-editor-heading">
+            <div>
+              <div class="eyebrow">TRIP EDITOR</div>
+              <h2 id="editorTitle">新建旅行</h2>
+              <p id="editorState" role="status">尚未保存</p>
+            </div>
+            <div class="editor-heading-actions">
+              <button id="undoPlanning" type="button" disabled>
+                撤销编排操作</button
+              ><button id="cancelEditor" type="button">← 返回旅行列表</button>
+            </div>
+          </div>
+          <nav id="editorTabs" class="editor-tabs" aria-label="旅行内容"></nav>
+          <form id="tripForm" novalidate>
+            <aside class="planning-review" id="planningReview" hidden>
+              <b>这份行程有待复核事项</b>
+              <ul id="planningReviewItems"></ul>
+              <button type="button" id="clearReviewNotes">
+                以上事项已复核，清除提示
+              </button>
+              <p>清除提示后仍需保存旅行。</p>
+            </aside>
+            <div id="editorBody"></div>
+            <div id="editorError" role="alert" class="form-error"></div>
+            <div class="trip-save-bar">
+              <span>草稿自动保存在本机；发布仅对已有授权的同行人开放。</span
+              ><button type="button" id="saveDraft">保存本机草稿</button
+              ><button type="button" id="previewDraft">预览草稿</button
+              ><button type="submit" id="saveTrip" class="primary">
+                发布行程</button
+              ><button type="button" id="savePreview">发布并预览 ↗</button>
+            </div>
+          </form>
+        </section>
+      </main>
+      <input id="tripFile" type="file" accept=".json,application/json" hidden />
+      <dialog
+        id="draftPreviewDialog"
+        class="draft-preview-dialog"
+        aria-labelledby="draftPreviewTitle"
+      >
+        <div class="sheet-head">
+          <h2 id="draftPreviewTitle">草稿预览 · 仅自己可见</h2>
+          <button
+            type="button"
+            class="sheet-close"
+            id="closeDraftPreview"
+            aria-label="关闭草稿预览"
+          >
+            ×
+          </button>
+        </div>
+        <p>以下内容尚未发布，不会改变同行人正在查看的版本。</p>
+        <iframe
+          id="draftPreviewFrame"
+          title="未发布的行程预览"
+          sandbox=""
+        ></iframe>
+      </dialog>
+      <dialog id="copyDialog" class="copy-dialog">
+        <form id="copyForm">
+          <h2>复制旅行</h2>
+          <p>
+            复用行程内容，创建私有草稿，发布前仅管理员可见。个人进度和公共待办将从空白开始，预订确认号和凭证链接不会带入副本。
+          </p>
+          <label
+            >新旅行名称<input id="copyName" maxlength="80" required /></label
+          ><label
+            >新的开始日期（可选）<input id="copyDate" type="date"
+          /></label>
+          <p>
+            填写日期后，行程和预订的日期会一起顺延。文字说明中写下的日期请另外复核。
+          </p>
+          <label class="check-field"
+            ><input
+              id="copyBookingDetails"
+              type="checkbox"
+            />保留预订详情文字（可能含旧订单资料，复制后需复核）</label
+          ><label class="check-field"
+            ><input
+              id="copyOverview"
+              type="checkbox"
+            />保留原总览图（需自行更新标题、日期和路线）</label
+          >
+          <p>
+            默认清空预订详情文字，并使用自动路线示意图。原旅行不会改变；其他说明文字仍会保留，请在副本中复核。
+          </p>
+          <div id="copyError" class="form-error" role="alert"></div>
+          <div class="dialog-actions">
+            <button type="button" id="cancelCopy">取消</button
+            ><button type="submit" class="primary">创建副本</button>
+          </div>
+        </form>
+      </dialog>
+      <p class="admin-footnote">
+        旅行内容与访问 token 分开管理。私有草稿仅管理员可见。发布后仍按原 token
+        授权范围开放，不会新建或扩大授权。
+      </p>
+    </div>
+  </body>
+</html>
